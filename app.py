@@ -6,30 +6,58 @@ app = Flask(__name__)
 def init_db():
     conn = sqlite3.connect('tasks.db')
     cursor = conn.cursor()
-    cursor.execute('CREATE TABLE IF NOT EXISTS tasks (id INTEGER PRIMARY KEY, title TEXT NOT NULL)')
+    cursor.execute('''
+                   CREATE TABLE IF NOT EXISTS tasks (
+                   id INTEGER PRIMARY KEY AUTOINCREMENT, 
+                   title TEXT NOT NULL, 
+                   status TEXT NOT NULL DEFAULT 'To Do'
+                   )
+    ''')
     conn.commit()
     conn.close()
 
 @app.route('/')
-def index():
+def index(): # открывает базу и передает информацию в HTML-шаблон
     conn = sqlite3.connect('tasks.db')
     cursor = conn.cursor()
-    cursor.execute('SELECT id, title FROM tasks ORDER BY id DESC')
+    cursor.execute('SELECT id, title, status FROM tasks ORDER BY id DESC')
     tasks = cursor.fetchall()
     conn.close()
     return render_template('index.html', tasks=tasks)
 
 @app.route('/add', methods=['POST'])
 def add():
-    title = request.form.get('title', '').strip()
-    if title:
+    title = request.form.get('title', '').strip() # берет текст из формы, убирает пробелы
+    if title: # если строка ввода не пустая, то сохраняет в базу
         conn = sqlite3.connect('tasks.db')
         cursor = conn.cursor()
         cursor.execute('INSERT INTO tasks (title) VALUES (?)', (title,))
+        conn.commit() # сохраняет
+        conn.close()  # закрывает
+    return redirect(url_for('index'))
+
+@app.route('/toggle/<int:task_id>')
+def toggle(task_id):
+    conn = sqlite3.connect('tasks.db')
+    cursor = conn.cursor()
+    cursor.execute('SELECT status FROM tasks WHERE id = ?', (task_id, ))
+    task = cursor.fetchone()
+    if task:
+        new_status = 'Done' if task[0] == 'To Do' else 'To Do'
+        cursor.execute('UPDATE tasks SET status = ? WHERE id = ?', (new_status, task_id))
         conn.commit()
-        conn.close()
+    conn.close()
+    return redirect(url_for('index'))
+
+@app.route('/delete/<int:task_id>')
+def delete(task_id):
+    conn = sqlite3.connect('tasks.db')
+    cursor = conn.cursor()
+    cursor.execute('DELETE FROM tasks WHERE id = ?', (task_id,))
+    conn.commit()
+    conn.close()
     return redirect(url_for('index'))
 
 if __name__ == '__main__':
-    init_db()
-    app.run(debug=True)
+    init_db()  # создание базы при первом запуске
+    app.run(debug=True) # запуск в режиме отладки

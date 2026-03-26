@@ -11,12 +11,22 @@
         <input type="tetx" name="title" placeholder="Новая задача">
         <button type="submit">Добавить</button>
     </form>
-    <h2>Список задач</h2>
 
+    <h2>Список задач</h2>
     <ul>
-        {% for task in tasks %} <li>{{ task[1] }}</li>
-        {% else %} <li>Задач пока нет</li>
-        {% endfor %}
+        {% for task in tasks %}
+            <li>
+                {% if task[2] == 'Done' %}
+                    <s>{{ task[1] }}</s> - {{ task[2] }}
+                {% else %}
+                    {{ task[1] }} - {{ task[2]}}
+                {% endif %}
+                <a href="{{ url_for('toggle', task_id=task[0]) }}">Переключить статус</a>
+                <a href="{{ url_for('delete', task_id=task[0]) }}">Удалить</a>
+            </li>
+        {% else %}
+            <li>Задач пока нет</li>
+        {% endfor %}    
     </ul>
 </body>
 </html>
