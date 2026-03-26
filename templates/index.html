@@ -13,6 +13,12 @@
     </form>
 
     <h2>Список задач</h2>
+    <p>
+        <a href="{{ url_for('index', filter='all') }}">Все</a> |
+        <a href="{{ url_for('index', filter='todo') }}">To Do</a> |
+        <a href="{{ url_for('index', filter='done') }}">Done</a>
+    </p>
+    <h2>Список задач</h2>
     <ul>
         {% for task in tasks %}
             <li>

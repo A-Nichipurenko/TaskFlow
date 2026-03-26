@@ -8,8 +8,8 @@ def init_db():
     cursor = conn.cursor()
     cursor.execute('''
                    CREATE TABLE IF NOT EXISTS tasks (
-                   id INTEGER PRIMARY KEY AUTOINCREMENT, 
-                   title TEXT NOT NULL, 
+                   id INTEGER PRIMARY KEY AUTOINCREMENT,
+                   title TEXT NOT NULL,
                    status TEXT NOT NULL DEFAULT 'To Do'
                    )
     ''')
@@ -18,12 +18,18 @@ def init_db():
 
 @app.route('/')
 def index(): # открывает базу и передает информацию в HTML-шаблон
+    current_filter = request.args.get('filter', 'all')
     conn = sqlite3.connect('tasks.db')
     cursor = conn.cursor()
-    cursor.execute('SELECT id, title, status FROM tasks ORDER BY id DESC')
+    if current_filter == 'todo':
+        cursor.execute("SELECT id, title, status FROM tasks WHERE status = 'To Do' ORDER BY id DESC")
+    elif current_filter == 'done':
+        cursor.execute("SELECT id, title, status FROM tasks WHERE status = 'Done' ORDER BY id DESC")
+    else:
+        cursor.execute("SELECT id, title, status FROM tasks ORDER BY id DESC")
     tasks = cursor.fetchall()
     conn.close()
-    return render_template('index.html', tasks=tasks)
+    return render_template('index.html', tasks=tasks, current_filter=current_filter)
 
 @app.route('/add', methods=['POST'])
 def add():
