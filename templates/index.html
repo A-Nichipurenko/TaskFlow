@@ -4,35 +4,46 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TaskFlow</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <h1>TaskFlow</h1>
-    <form method="POST" action="{{ url_for('add') }}">
-        <input type="tetx" name="title" placeholder="Новая задача">
-        <button type="submit">Добавить</button>
-    </form>
+    <div class="container">
+        <h1>TaskFlow</h1>
 
-    <h2>Список задач</h2>
-    <p>
-        <a href="{{ url_for('index', filter='all') }}">Все</a> |
-        <a href="{{ url_for('index', filter='todo') }}">To Do</a> |
-        <a href="{{ url_for('index', filter='done') }}">Done</a>
-    </p>
-    <h2>Список задач</h2>
-    <ul>
-        {% for task in tasks %}
-            <li>
-                {% if task[2] == 'Done' %}
-                    <s>{{ task[1] }}</s> - {{ task[2] }}
-                {% else %}
-                    {{ task[1] }} - {{ task[2]}}
-                {% endif %}
-                <a href="{{ url_for('toggle', task_id=task[0]) }}">Переключить статус</a>
-                <a href="{{ url_for('delete', task_id=task[0]) }}">Удалить</a>
-            </li>
-        {% else %}
-            <li>Задач пока нет</li>
-        {% endfor %}    
-    </ul>
+        <form method="POST" action="{{ url_for('add') }}">
+            <input type="tetx" name="title" placeholder="Новая задача">
+            <button type="submit">Добавить</button>
+        </form>
+
+        <h2>Фильтр</h2>
+        <div class="filters">
+            <a href="{{ url_for('index', filter='all') }}" class="{% if current_filter == 'all' %}active{% endif %}">Все</a>
+            <a href="{{ url_for('index', filter='todo') }}" class="{% if current_filter == 'todo' %}active{% endif %}">To Do</a>
+            <a href="{{ url_for('index', filter='done') }}" class="{% if current_filter == 'done' %}active{% endif %}">Done</a>
+        </div>
+
+        <h2>Список задач</h2>
+
+        <ul>
+            {% for task in tasks %}
+                <li class="task-item">
+                    <div class="task-left">
+                        {% if task[2] == 'Done' %}
+                            <span class="status-done"><s>{{ task[1] }}</s></span> - {{ task[2] }}
+                        {% else %}
+                            <span class="status-todo">{{ task[1] }}></span> - {{ task[2]}}
+                        {% endif %}
+                    </div>
+
+                    <div class="task-actions">
+                        <a href="{{ url_for('toggle', task_id=task[0]) }}">Переключить статус</a>
+                        <a href="{{ url_for('delete', task_id=task[0]) }}" class="delete">Удалить</a>
+                    </div>
+                </li>
+            {% else %}
+                <li>Задач пока нет</li>
+            {% endfor %}
+        </ul>
+    </div>
 </body>
 </html>

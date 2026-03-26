@@ -1,0 +1,109 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #1c3a5c;
+    margin: 0;
+    padding: 0;
+    color: #1c1c1e;
+}
+
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.10);
+}
+
+h1 {
+    margin-top: 0;
+    font-size: 34px;
+    margin-bottom: 20px;
+}
+
+h2 {
+    margin-top: 30px;
+    margin-bottom: 15px;
+}
+
+form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+input[type="text"] {
+    flex: 1;
+    padding: 10px 12px;
+    font-size: 16px;
+    border: 1px solid #e5e5ea;
+    border-radius: 10px;
+    background: #f2f2f7;
+    color: #1c1c1e;
+}
+
+button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 10px;
+    background: #0071e3;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #0071ed;
+}
+
+.filters a {
+    margin-right: 12px;
+    text-decoration: none;
+    color: #0071e3;
+}
+
+.filters a.active {
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+li.task-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    border: 1px solid #e5e5ea;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06)
+}
+
+.task-left {
+    flex: 1;
+}
+
+.task-actions a {
+    margin-left: 10px;
+    text-decoration: none;
+    color:  #0071e3;
+}
+
+.task-actions a.delete {
+    color: #ff3b30;
+}
+
+.status-done {
+    color: #8e8e93;
+    font-weight: bold;
+}
+
+.status-todo {
+    color: #1c1c1e;
+    font-weight: bold;
+}
