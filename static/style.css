@@ -19,6 +19,7 @@ h1 {
     margin-top: 0;
     font-size: 34px;
     margin-bottom: 20px;
+    text-align: center;
 }
 
 h2 {
@@ -49,10 +50,11 @@ button {
     background: #0071e3;
     color: #ffffff;
     cursor: pointer;
+    transition: 0.2s;
 }
 
 button:hover {
-    background: #0071ed;
+    background: #0071ed; 
 }
 
 .filters a {
@@ -81,7 +83,12 @@ li.task-item {
     border: 1px solid #e5e5ea;
     border-radius: 12px;
     background: #ffffff;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06)
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    transition: 0.2s;
+}
+
+li.task-item:hover {
+    transform: translateY(-2px);
 }
 
 .task-left {
@@ -106,4 +113,28 @@ li.task-item {
 .status-todo {
     color: #1c1c1e;
     font-weight: bold;
+}
+
+/* Статистика */
+.stats {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    gap: 10px;
+}
+.stat-card {
+    flex: 1;
+    background: #f2f2f7;
+    padding: 12px;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid #e5e5ea;
+}
+.stat-number {
+    font-size: 20px;
+    font-weight: bold;
+}
+.stat-label {
+    font-size: 13px;
+    color: #6e6e73;
 }
