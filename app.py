@@ -21,6 +21,16 @@ def index(): # открывает базу и передает информац�
     current_filter = request.args.get('filter', 'all')
     conn = sqlite3.connect('tasks.db')
     cursor = conn.cursor()
+
+    cursor.execute("SELECT COUNT(*) FROM tasks")
+    total_tasks = cursor.fetchone()[0]
+
+    cursor.execute("SELECT COUNT(*) FROM tasks WHERE status = 'To Do'")
+    todo_tasks = cursor.fetchone()[0]
+
+    cursor.execute("SELECT COUNT(*) FROM tasks WHERE status = 'Done'")
+    done_tasks = cursor.fetchone()[0]
+
     if current_filter == 'todo':
         cursor.execute("SELECT id, title, status FROM tasks WHERE status = 'To Do' ORDER BY id DESC")
     elif current_filter == 'done':
@@ -29,7 +39,14 @@ def index(): # открывает базу и передает информац�
         cursor.execute("SELECT id, title, status FROM tasks ORDER BY id DESC")
     tasks = cursor.fetchall()
     conn.close()
-    return render_template('index.html', tasks=tasks, current_filter=current_filter)
+    return render_template(
+        'index.html',
+        tasks=tasks,
+        current_filter=current_filter,
+        total_tasks=total_tasks,
+        todo_tasks=todo_tasks,
+        done_tasks=done_tasks
+    )
 
 @app.route('/add', methods=['POST'])
 def add():
@@ -67,3 +84,4 @@ def delete(task_id):
 if __name__ == '__main__':
     init_db()  # создание базы при первом запуске
     app.run(debug=True) # запуск в режиме отладки
+    
